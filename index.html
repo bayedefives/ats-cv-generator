@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Fives Dev ATS-Friendly CV Generator. Create a professional, ATS-readable CV for your next job application.">
+
+    <title>Fives Dev | ATS-Friendly CV Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        &lt;5&gt; Fives Dev
+    </div>
+
+    <button class="top-print" id="printTop">
+        Download / Print PDF
+    </button>
+</header>
+
+
+<main class="builder">
+
+    <section class="intro">
+
+        <p class="eyebrow">FIVES DEV TOOL</p>
+
+        <h1>ATS-Friendly CV Generator</h1>
+
+        <p>
+            Build a clean, professional CV designed to stay readable
+            by Applicant Tracking Systems.
+        </p>
+
+    </section>
+
+
+    <div class="workspace">
+
+        <!-- =========================
+             FORM
+        ========================== -->
+
+        <aside class="panel">
+
+            <div class="panel-head">
+
+                <h2>Your CV</h2>
+
+                <p>
+                    Fill in your information and watch your CV update
+                    instantly.
+                </p>
+
+            </div>
+
+
+            <!-- PERSONAL DETAILS -->
+
+            <div class="form-section">
+
+                <h3>Personal details</h3>
+
+                <div class="grid two">
+
+                    <label>
+                        Full name
+                        <input
+                            id="fullName"
+                            type="text"
+                            placeholder="e.g. Mason Turner">
+                    </label>
+
+
+                    <label>
+                        Professional title
+                        <input
+                            id="headline"
+                            type="text"
+                            placeholder="e.g. Experienced Sales Professional | B2B">
+                    </label>
+
+
+                    <label>
+                        Phone
+                        <input
+                            id="phone"
+                            type="text"
+                            placeholder="+27 71 234 5678">
+                    </label>
+
+
+                    <label>
+                        Email
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="you@example.com">
+                    </label>
+
+
+                    <label>
+                        Location
+                        <input
+                            id="location"
+                            type="text"
+                            placeholder="Johannesburg, Gauteng">
+                    </label>
+
+
+                    <label>
+                        LinkedIn
+                        <input
+                            id="linkedin"
+                            type="text"
+                            placeholder="linkedin.com/in/yourname">
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="form-section">
+
+                <h3>Summary</h3>
+
+                <label>
+
+                    Professional summary
+
+                    <textarea
+                        id="summary"
+                        rows="5"
+                        placeholder="Write a short professional summary..."></textarea>
+
+                </label>
+
+            </div>
+
+
+            <!-- EXPERIENCE -->
+
+            <div class="form-section">
+
+                <div class="section-row">
+
+                    <h3>Experience</h3>
+
+                    <button
+                        class="small-btn"
+                        id="addExperience"
+                        type="button">
+
+                        + Add
+
+                    </button>
+
+                </div>
+
+                <div id="experienceFields"></div>
+
+            </div>
+
+
+            <!-- EDUCATION -->
+
+            <div class="form-section">
+
+                <div class="section-row">
+
+                    <h3>Education</h3>
+
+                    <button
+                        class="small-btn"
+                        id="addEducation"
+                        type="button">
+
+                        + Add
+
+                    </button>
+
+                </div>
+
+                <div id="educationFields"></div>
+
+            </div>
+
+
+            <!-- SKILLS -->
+
+            <div class="form-section">
+
+                <h3>Skills</h3>
+
+                <label>
+
+                    Skills
+
+                    <span class="hint">
+                        Separate with commas
+                    </span>
+
+                    <textarea
+                        id="skills"
+                        rows="3"
+                        placeholder="SQL, HTML, CSS, JavaScript, Project Management"></textarea>
+
+                </label>
+
+            </div>
+
+
+            <!-- CERTIFICATIONS -->
+
+            <div class="form-section">
+
+                <div class="section-row">
+
+                    <h3>Certifications</h3>
+
+                    <button
+                        class="small-btn"
+                        id="addCertification"
+                        type="button">
+
+                        + Add
+
+                    </button>
+
+                </div>
+
+                <div id="certificationFields"></div>
+
+            </div>
+
+
+            <!-- PROJECTS -->
+
+            <div class="form-section">
+
+                <div class="section-row">
+
+                    <h3>Projects</h3>
+
+                    <button
+                        class="small-btn"
+                        id="addProject"
+                        type="button">
+
+                        + Add
+
+                    </button>
+
+                </div>
+
+                <div id="projectFields"></div>
+
+            </div>
+
+
+            <!-- LANGUAGES -->
+
+            <div class="form-section">
+
+                <h3>Languages</h3>
+
+                <label>
+
+                    Languages
+
+                    <span class="hint">
+                        Separate with commas
+                    </span>
+
+                    <input
+                        id="languages"
+                        type="text"
+                        placeholder="English, isiZulu, Afrikaans">
+
+                </label>
+
+            </div>
+
+
+            <!-- JOB MATCHER -->
+
+            <div class="form-section">
+
+                <h3>Job Description Matcher</h3>
+
+                <label>
+
+                    Paste a job advert here
+
+                    <textarea
+                        id="jobDescription"
+                        rows="8"
+                        placeholder="Paste the job description here..."></textarea>
+
+                </label>
+
+
+                <div
+                    id="matchResult"
+                    class="match-result">
+
+                    <strong>Keyword match</strong>
+
+                    <span>
+                        Add a job description to see the match.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <button
+                    id="clearAll"
+                    class="secondary-btn"
+                    type="button">
+
+                    Clear CV
+
+                </button>
+
+
+                <button
+                    id="printBottom"
+                    class="primary-btn"
+                    type="button">
+
+                    Download / Print PDF
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             PREVIEW
+        ========================== -->
+
+        <section class="preview-area">
+
+            <div class="preview-head">
+
+                <div>
+
+                    <h2>Live Preview</h2>
+
+                    <p>
+                        Your CV updates automatically as you type.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="printPreview"
+                    class="mobile-print"
+                    type="button">
+
+                    PDF
+
+                </button>
+
+            </div>
+
+
+
+            <div class="cv-wrap">
+
+                <article
+                    id="cv"
+                    class="cv">
+
+
+                    <!-- HEADER -->
+
+                    <header class="cv-header">
+
+                        <h1 id="cvName">
+                            YOUR NAME
+                        </h1>
+
+
+                        <h2 id="cvHeadline">
+                            Professional Title
+                        </h2>
+
+
+                        <div
+                            class="contact-line"
+                            id="cvContact">
+
+                            <span>Phone</span>
+
+                            <span>Location</span>
+
+                            <span>Email</span>
+
+                            <span>LinkedIn</span>
+
+                        </div>
+
+                    </header>
+
+
+
+                    <!-- SUMMARY -->
+
+                    <section
+                        class="cv-section"
+                        id="summarySection">
+
+                        <h3>SUMMARY</h3>
+
+                        <p id="cvSummary"></p>
+
+                    </section>
+
+
+
+                    <!-- EXPERIENCE -->
+
+                    <section
+                        class="cv-section"
+                        id="experienceSection">
+
+                        <h3>EXPERIENCE</h3>
+
+                        <div id="cvExperience"></div>
+
+                    </section>
+
+
+
+                    <!-- EDUCATION -->
+
+                    <section
+                        class="cv-section"
+                        id="educationSection">
+
+                        <h3>EDUCATION</h3>
+
+                        <div id="cvEducation"></div>
+
+                    </section>
+
+
+
+                    <!-- SKILLS -->
+
+                    <section
+                        class="cv-section"
+                        id="skillsSection">
+
+                        <h3>SKILLS</h3>
+
+                        <p id="cvSkills"></p>
+
+                    </section>
+
+
+
+                    <!-- CERTIFICATIONS -->
+
+                    <section
+                        class="cv-section"
+                        id="certificationSection">
+
+                        <h3>CERTIFICATIONS</h3>
+
+                        <div id="cvCertifications"></div>
+
+                    </section>
+
+
+
+                    <!-- PROJECTS -->
+
+                    <section
+                        class="cv-section"
+                        id="projectSection">
+
+                        <h3>PROJECTS</h3>
+
+                        <div id="cvProjects"></div>
+
+                    </section>
+
+
+
+                    <!-- LANGUAGES -->
+
+                    <section
+                        class="cv-section"
+                        id="languageSection">
+
+                        <h3>LANGUAGES</h3>
+
+                        <p id="cvLanguages"></p>
+
+                    </section>
+
+
+                </article>
+
+            </div>
+
+
+
+            <!-- ATS CHECK -->
+
+            <div class="ats-card">
+
+                <div class="ats-title">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ATS CHECK
+                        </p>
+
+                        <h2 id="atsScore">
+                            0%
+                        </h2>
+
+                    </div>
+
+
+                    <p id="atsMessage">
+                        Start filling in your CV.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="atsChecks"
+                    class="checks">
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     EXPERIENCE TEMPLATE
+========================== -->
+
+<template id="experienceTemplate">
+
+    <div class="repeat-card">
+
+        <button
+            type="button"
+            class="remove-btn">
+
+            ×
+
+        </button>
+
+
+        <label>
+
+            Job title
+
+            <input
+                data-key="title"
+                type="text"
+                placeholder="Senior Account Executive">
+
+        </label>
+
+
+        <label>
+
+            Company
+
+            <input
+                data-key="company"
+                type="text"
+                placeholder="Company name">
+
+        </label>
+
+
+        <div class="grid two">
+
+            <label>
+
+                Dates
+
+                <input
+                    data-key="dates"
+                    type="text"
+                    placeholder="01/2024 - Present">
+
+            </label>
+
+
+            <label>
+
+                Location
+
+                <input
+                    data-key="location"
+                    type="text"
+                    placeholder="Johannesburg, Gauteng">
+
+            </label>
+
+        </div>
+
+
+        <label>
+
+            Achievements / responsibilities
+
+            <span class="hint">
+                One bullet per line
+            </span>
+
+            <textarea
+                data-key="bullets"
+                rows="5"
+                placeholder="Increased sales by 20%...
+Managed key client relationships...
+Improved reporting processes..."></textarea>
+
+        </label>
+
+    </div>
+
+</template>
+
+
+
+<!-- =========================
+     EDUCATION TEMPLATE
+========================== -->
+
+<template id="educationTemplate">
+
+    <div class="repeat-card">
+
+        <button
+            type="button"
+            class="remove-btn">
+
+            ×
+
+        </button>
+
+
+        <label>
+
+            Qualification
+
+            <input
+                data-key="qualification"
+                type="text"
+                placeholder="Bachelor of Science in Marketing">
+
+        </label>
+
+
+        <label>
+
+            Institution
+
+            <input
+                data-key="institution"
+                type="text"
+                placeholder="University name">
+
+        </label>
+
+
+        <div class="grid two">
+
+            <label>
+
+                Dates
+
+                <input
+                    data-key="dates"
+                    type="text"
+                    placeholder="2021 - 2024">
+
+            </label>
+
+
+            <label>
+
+                Location
+
+                <input
+                    data-key="location"
+                    type="text"
+                    placeholder="Johannesburg, Gauteng">
+
+            </label>
+
+        </div>
+
+    </div>
+
+</template>
+
+
+
+<!-- =========================
+     CERTIFICATION TEMPLATE
+========================== -->
+
+<template id="certificationTemplate">
+
+    <div class="repeat-card compact">
+
+        <button
+            type="button"
+            class="remove-btn">
+
+            ×
+
+        </button>
+
+
+        <div class="grid two">
+
+            <label>
+
+                Certification
+
+                <input
+                    data-key="name"
+                    type="text"
+                    placeholder="Oracle SQL">
+
+            </label>
+
+
+            <label>
+
+                Issuer / year
+
+                <input
+                    data-key="issuer"
+                    type="text"
+                    placeholder="Oracle, 2026">
+
+            </label>
+
+        </div>
+
+    </div>
+
+</template>
+
+
+
+<!-- =========================
+     PROJECT TEMPLATE
+========================== -->
+
+<template id="projectTemplate">
+
+    <div class="repeat-card">
+
+        <button
+            type="button"
+            class="remove-btn">
+
+            ×
+
+        </button>
+
+
+        <label>
+
+            Project name
+
+            <input
+                data-key="name"
+                type="text"
+                placeholder="Student Budget Planner">
+
+        </label>
+
+
+        <label>
+
+            Description
+
+            <textarea
+                data-key="description"
+                rows="3"
+                placeholder="Built a responsive web tool that..."></textarea>
+
+        </label>
+
+    </div>
+
+</template>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
